@@ -106,11 +106,13 @@
         }
 
         .footer {
+            padding: 1rem 1rem calc(2rem + env(safe-area-inset-bottom));
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 1.5rem;
-            pointer-events: auto;
+            gap: 0.8rem;
+            z-index: 10;
+            pointer-events: none;
         }
 
         .pulse-btn {
@@ -155,6 +157,7 @@
             width: 100%;
             max-width: 500px;
             justify-content: center;
+            pointer-events: auto;
         }
 
         .action-btn {
@@ -272,6 +275,16 @@
         @keyframes spin {
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
+        }
+
+        @media (max-height: 700px) {
+            .action-btn {
+                height: 50px;
+                font-size: 0.6rem;
+            }
+            .gallery-content {
+                gap: 1rem;
+            }
         }
 
         @media (max-width: 600px) {
