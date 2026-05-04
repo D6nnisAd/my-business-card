@@ -342,7 +342,7 @@
                     <i class="fas fa-envelope"></i>
                     <span>Send Email</span>
                 </a>
-                <a href="#" class="action-btn" style="background: var(--accent); border-color: var(--accent);">
+                <a href="javascript:void(0)" onclick="downloadVCard()" class="action-btn" style="background: var(--accent); border-color: var(--accent);">
                     <i class="fas fa-user-plus"></i>
                     <span>Save Contact</span>
                 </a>
@@ -561,6 +561,25 @@
             modal.style.opacity = '0';
             setTimeout(() => modal.style.display = 'none', 300);
             document.body.style.overflow = 'auto';
+        }
+
+        function downloadVCard() {
+            const vcard = "BEGIN:VCARD\n" +
+                "VERSION:3.0\n" +
+                "FN:Dabota E. Bomari, Esq.\n" +
+                "ORG:T&J Street Attorneys\n" +
+                "TITLE:Managing Partner\n" +
+                "TEL;TYPE=CELL:+2347064758329\n" +
+                "EMAIL:tandjstreetattorneys@gmail.com\n" +
+                "END:VCARD";
+            
+            const blob = new Blob([vcard], { type: "text/vcard" });
+            const url = window.URL.createObjectURL(blob);
+            const newLink = document.createElement("a");
+            newLink.href = url;
+            newLink.setAttribute("download", "Dabota_Bomari.vcf");
+            newLink.click();
+            window.URL.revokeObjectURL(url);
         }
 
         function checkLoading() {
